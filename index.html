@@ -1,108 +1,151 @@
 ﻿<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f0ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101211" media="(prefers-color-scheme: dark)">
 <title>링크함</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* 구조: A안 "엄지 키". 위는 읽기(가져온 링크를 큰 세리프 제목으로), 아래 절반은 누르기(분류 키 = 보내기)
-   콘셉트: 촉감. 솟은 키, 눌리면 들어감. 색: 따뜻한 회백 바탕, 먹 잉크, 강조 토마토 하나(⭐·되돌리기·녹음 중)
-   키마다 작은 색 점은 분류를 한눈에 가르는 특징(유일한 색 차원), 면 색은 모두 같다
-   글꼴: 제목은 Noto Serif KR(스크랩한 글의 목소리), 조작부는 Pretendard(한국어 UI 가독성) */
 :root{color-scheme:light dark;
---bg:light-dark(#f2f0ec,#121211);--surf:light-dark(#fbfaf8,#1d1d1b);--ink:light-dark(#191817,#efede8);
---mut:light-dark(#66625c,#a19d95);--acc:#ff4f2e;--accink:#fff;
---raise:light-dark(0 1px 2px rgb(60 40 20/.07),0 1px 2px rgb(0 0 0/.4)),light-dark(0 18px 32px -24px rgb(60 40 20/.5),0 18px 32px -22px rgb(0 0 0/.8));
---press:light-dark(inset 0 2px 6px rgb(60 40 20/.18),inset 0 2px 8px rgb(0 0 0/.6));
---ease:cubic-bezier(.22,1,.36,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}button,input,textarea{font-family:inherit}
-a,button,label{cursor:pointer}button:disabled{cursor:not-allowed}
+--bg:light-dark(#f3f4f1,#101211);--card:light-dark(#ffffff,#1a1d1b);--sunk:light-dark(#eceee9,#232724);
+--ink:light-dark(#141716,#eef0ec);--body:light-dark(#4a514d,#b9bfba);--mut:light-dark(#8a918c,#7d847f);
+--acc:light-dark(#0c6b57,#3fc9a6);--acc-ink:light-dark(#ffffff,#08231c);--acc-soft:light-dark(#e2f1ec,#16302a);
+--gold:#e8a317;--ease:cubic-bezier(.22,1,.36,1);--f:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.app{min-height:100%;max-width:480px;margin:0 auto;display:grid;grid-template-rows:auto 1fr auto;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-.top{display:flex;justify-content:space-between;align-items:center;height:36px}
-.brand{font-weight:700;font-size:15px;letter-spacing:-.01em}
-.pending{font-size:13px;color:var(--acc);font-weight:600}
-.read{padding:10px 4px 8px;align-self:center}
-.src{font-size:13px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center}
-.src b{width:7px;height:7px;border-radius:50%;background:var(--sc,var(--mut))}
-.ttl{font:700 clamp(26px,8vw,34px)/1.18 "Noto Serif KR",serif;letter-spacing:-.03em;margin:10px 0 8px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ttl.empty{color:var(--mut)}
-.url{font-size:13px;color:var(--mut);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.paste{display:flex;gap:8px;margin-top:14px}
-.paste input{flex:1;height:48px;border:0;border-radius:14px;background:var(--surf);box-shadow:var(--press);color:var(--ink);padding:0 14px;font:16px "Pretendard Variable",Pretendard,system-ui,sans-serif}
-.note{position:relative;margin-top:16px}
-.note textarea{width:100%;min-height:56px;max-height:140px;border:0;border-radius:18px;background:var(--surf);box-shadow:var(--press);color:var(--ink);padding:16px 64px 16px 16px;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;resize:none}
-.mic{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .14s var(--ease)}
-.mic:active{transform:scale(.94)}
-.mic[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:max(16px,env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;height:44px}
+.brand{font-weight:700;font-size:15px;color:var(--body)}
+.top .r{display:flex;gap:6px;align-items:center}
+.pend{font-size:13px;font-weight:600;color:var(--acc)}
+.histbtn{height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--body);background:var(--sunk)}
+h1{font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-.035em;margin:20px 0 22px}
+.link{background:var(--card);border-radius:22px;padding:18px 18px 16px}
+.link .src{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.fav{width:22px;height:22px;border-radius:7px;background:var(--sunk);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--body)}
+.link .t{font-size:17px;font-weight:600;line-height:1.45;margin:10px 0 4px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.link .u{font-size:13px;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.link input{width:100%;height:52px;margin-top:10px;border:0;border-radius:14px;background:var(--sunk);padding:0 16px;font-size:16px;outline:none}
+.link input:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.sec{font-size:14px;font-weight:600;color:var(--mut);margin:30px 4px 10px}
+.list{background:var(--card);border-radius:22px;padding:6px}
+.opt{width:100%;display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 12px;border-radius:16px;text-align:left;transition:background .16s var(--ease),transform .12s var(--ease)}
+.opt:active{transform:scale(.985);background:var(--sunk)}
+.opt .ic{width:40px;height:40px;border-radius:13px;background:var(--sunk);display:grid;place-items:center;flex:none;transition:background .16s var(--ease),color .16s}
+.opt .ic svg{width:20px;height:20px}
+.opt .tx{flex:1}
+.opt b{display:block;font-size:16px;font-weight:600}
+.opt small{display:block;font-size:13px;color:var(--mut);margin-top:1px}
+.opt .ck{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--sunk);flex:none;display:grid;place-items:center;transition:background .16s var(--ease),box-shadow .16s}
+.opt .ck svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity .16s,transform .2s var(--ease);color:var(--acc-ink)}
+.opt[aria-checked=true]{background:var(--acc-soft)}
+.opt[aria-checked=true] .ic{background:var(--acc);color:var(--acc-ink)}
+.opt[aria-checked=true] .ck{background:var(--acc);box-shadow:none}
+.opt[aria-checked=true] .ck svg{opacity:1;transform:none}
+.toggle{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;margin-top:10px;padding:10px 18px;background:var(--card);border-radius:22px;text-align:left}
+.toggle .tx{flex:1}.toggle b{display:block;font-size:16px;font-weight:600}.toggle small{display:block;font-size:13px;color:var(--mut)}
+.sw{width:50px;height:30px;border-radius:999px;background:var(--sunk);position:relative;flex:none;transition:background .2s var(--ease)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.2);transition:transform .22s var(--ease)}
+.toggle[aria-checked=true] .sw{background:var(--gold)}
+.toggle[aria-checked=true] .sw::after{transform:translateX(20px)}
+.memo{position:relative;background:var(--card);border-radius:22px}
+.memo textarea{display:block;width:100%;min-height:64px;max-height:160px;border:0;background:none;resize:none;padding:20px 72px 20px 18px;font-size:16px;line-height:1.5;outline:none;border-radius:22px}
+.memo:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.mic{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:14px;background:var(--sunk);display:grid;place-items:center;color:var(--body);transition:transform .12s var(--ease),background .16s}
+.mic:active{transform:scale(.92)}
 .mic svg{width:20px;height:20px}
-.live{font-size:13px;color:var(--acc);min-height:20px;margin:6px 4px 0}
-.dock{display:grid;gap:10px}
-.star{height:48px;border:0;border-radius:16px;background:var(--surf);box-shadow:var(--raise);color:var(--ink);font:600 15px "Pretendard Variable",Pretendard,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .14s var(--ease),box-shadow .14s}
-.star[aria-pressed=true]{background:var(--acc);color:var(--accink)}
-.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.key{position:relative;height:clamp(62px,9.5vh,76px);border:0;border-radius:20px;background:var(--surf);box-shadow:var(--raise);color:var(--ink);text-align:left;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .14s var(--ease),box-shadow .14s}
-.key i{width:10px;height:10px;border-radius:50%;background:var(--kc)}
-.key span{font:700 18px/1.1 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.02em}
-.key.wide{grid-column:1/-1;height:52px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}.key.wide small{top:auto}.key small{position:absolute;right:16px;top:13px;font-size:12px;color:var(--mut)}
-.key:active,.star:active{transform:translateY(1px) scale(.97);box-shadow:var(--press)}
-.hint{text-align:center;font-size:12px;color:var(--mut);margin:2px 0 0}
-.done{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.mic[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.mic[aria-pressed=true]::before{content:"";position:absolute;inset:-4px;border-radius:18px;box-shadow:0 0 0 2px var(--acc);opacity:.4;animation:pulse 1.2s var(--ease) infinite}
+@keyframes pulse{50%{opacity:0;transform:scale(1.12)}}
+.live{font-size:13px;color:var(--acc);min-height:20px;margin:8px 6px 0}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:16px 20px max(16px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.cta button{display:block;width:100%;max-width:440px;margin:0 auto;height:58px;border-radius:18px;background:var(--acc);color:var(--acc-ink);font-size:17px;font-weight:700;transition:transform .12s var(--ease),opacity .2s}
+.cta button:active{transform:scale(.98)}
+.cta button:disabled{opacity:.35;cursor:not-allowed}
+.done{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 24px max(20px,env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
 .done.on{opacity:1;pointer-events:auto}
-.done h2{font:700 30px/1.2 "Noto Serif KR",serif;letter-spacing:-.03em;margin:14px 0 6px}
-.done p{color:var(--mut);margin:0 0 26px}
-.dot{width:56px;height:56px;border-radius:50%;margin:0 auto;background:var(--kc,var(--ink));display:grid;place-items:center;color:#fff;font-size:26px}
-.undo{height:52px;padding:0 28px;border:0;border-radius:16px;background:var(--surf);box-shadow:var(--raise);color:var(--ink);font:700 16px "Pretendard Variable",Pretendard,system-ui,sans-serif}
-.bar{height:3px;background:var(--acc);border-radius:2px;margin:18px auto 0;width:160px;transform-origin:left;transform:scaleX(0)}
-.done.on .bar{animation:fill 2.5s linear forwards}
+.done .mid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:440px;width:100%;margin:0 auto}
+.done .badge{width:64px;height:64px;border-radius:22px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .42s var(--ease),opacity .2s}
+.done.on .badge{transform:none;opacity:1}
+.done .badge svg{width:30px;height:30px}
+.done h2{font-size:40px;line-height:1.2;font-weight:700;letter-spacing:-.045em;margin:28px 0 10px}
+.done p{font-size:16px;color:var(--body);margin:0}
+.done .meta{margin-top:26px;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.done .bot{max-width:440px;width:100%;margin:0 auto}
+.undo{width:100%;height:56px;border-radius:18px;background:var(--sunk);font-size:16px;font-weight:600;position:relative;overflow:hidden}
+.undo i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left}
+.done.on .undo i{animation:fill 2.5s linear forwards}
 @keyframes fill{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.hist{margin-top:28px}
-.hist summary{font-size:14px;font-weight:600;color:var(--mut);padding:10px 4px;min-height:44px;list-style:none;display:flex;justify-content:space-between}
-.row{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid light-dark(#e2ded6,#2a2a27)}
-.row i{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--kc)}
-.row div{flex:1}
-.row b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.row small{font-size:12px;color:var(--mut)}
-.row button{border:0;background:var(--surf);box-shadow:var(--raise);color:var(--ink);border-radius:12px;min-height:40px;min-width:52px;font:600 13px "Pretendard Variable",Pretendard,system-ui,sans-serif}
-.wait{color:var(--acc)!important}
+.sheet{position:fixed;inset:0;display:flex;align-items:flex-end;background:rgb(0 0 0/.36);opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .pn{width:100%;max-width:480px;margin:0 auto;max-height:78vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:10px 20px max(24px,env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s var(--ease)}
+.sheet.on .pn{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--sunk);margin:0 auto 16px}
+.sheet h3{font-size:22px;font-weight:700;letter-spacing:-.03em;margin:0 0 8px}
+.row{display:flex;gap:14px;align-items:center;padding:14px 0}
+.row+.row{box-shadow:0 -1px 0 var(--sunk)}
+.row .ic{width:36px;height:36px;border-radius:12px;background:var(--sunk);display:grid;place-items:center;flex:none;color:var(--body)}
+.row .ic svg{width:18px;height:18px}
+.row .tx{flex:1}
+.row b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row small{font-size:13px;color:var(--mut)}
+.row .wait{color:var(--acc)}
+.row button{height:36px;padding:0 14px;border-radius:12px;background:var(--acc-soft);color:var(--acc);font-size:14px;font-weight:600}
+.empty{color:var(--mut);font-size:15px;padding:20px 0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.done.on .bar{transform:scaleX(.5)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="app">
-  <header class="top"><span class="brand">링크함</span><span class="pending" id="pending"></span></header>
+  <header class="top"><span class="brand">링크함</span><span class="r"><span class="pend" id="pending"></span><button class="histbtn" id="openhist">최근</button></span></header>
 
-  <main class="read" id="read">
-    <div class="src" id="src"><b></b><span id="srcname">링크 직접 넣기</span></div>
-    <h1 class="ttl" id="ttl">공유 버튼으로 보내거나 아래에 붙여넣으세요</h1>
-    <div class="url" id="purl"></div>
-    <div class="paste" id="paste"><label for="url" class="sr" hidden>링크</label><input id="url" type="url" inputmode="url" placeholder="https:// 붙여넣기" aria-label="링크 붙여넣기" autocomplete="off"></div>
-    <div class="note">
-      <textarea id="note" rows="1" placeholder="왜 저장해요? (선택)" aria-label="메모"></textarea>
-      <button class="mic" id="mic" aria-pressed="false" aria-label="말로 메모하기" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-      </button>
-    </div>
-    <div class="live" id="live" aria-live="polite"></div>
-  </main>
+  <h1 id="q">어디에 넣을까요?</h1>
 
-  <section class="dock" aria-label="분류를 누르면 바로 넣어요">
-    <button class="star" id="star" aria-pressed="false">⭐ 이거다 (먼저 볼 것)</button>
-    <div class="keys" id="keys"></div>
-    <p class="hint">분류를 누르면 바로 넣어요</p>
-    <details class="hist" id="histbox"><summary><span>최근 넣은 것</span><span id="hcount"></span></summary><div id="hist"></div></details>
+  <section class="link" aria-label="넣을 링크">
+    <div class="src"><span class="fav" id="fav">↳</span><span id="srcname">링크 직접 넣기</span></div>
+    <div class="t" id="ttl" hidden></div>
+    <div class="u" id="purl" hidden></div>
+    <input id="url" type="url" inputmode="url" placeholder="링크를 붙여넣어 주세요" aria-label="링크 붙여넣기" autocomplete="off">
   </section>
+
+  <div class="sec" id="catlabel">분류</div>
+  <div class="list" id="cats" role="radiogroup" aria-labelledby="catlabel"></div>
+
+  <button class="toggle" id="star" role="switch" aria-checked="false">
+    <span class="tx"><b>먼저 볼 것</b><small>가져올 때 맨 위에 둬요</small></span><span class="sw" aria-hidden="true"></span>
+  </button>
+
+  <div class="sec">메모</div>
+  <div class="memo">
+    <textarea id="note" rows="1" placeholder="왜 저장했는지 한 줄 (선택)" aria-label="메모"></textarea>
+    <button class="mic" id="mic" aria-pressed="false" aria-label="말로 메모하기" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+  </div>
+  <div class="live" id="live" aria-live="polite"></div>
 </div>
 
+<div class="cta"><button id="send" disabled>분류를 골라 주세요</button></div>
+
 <div class="done" id="done" role="status" aria-live="assertive">
-  <div><div class="dot" id="ddot">✓</div><h2 id="dtitle"></h2><p id="dsub">2.5초 뒤에 넣어요</p>
-  <button class="undo" id="undo">되돌리기</button><div class="bar" aria-hidden="true"></div></div>
+  <div class="mid">
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="dtitle"></h2>
+    <p id="dsub"></p>
+    <div class="meta" id="dmeta"></div>
+  </div>
+  <div class="bot"><button class="undo" id="undo">되돌리기<i aria-hidden="true"></i></button></div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="pn" role="dialog" aria-modal="true" aria-labelledby="htitle">
+    <div class="grab"></div>
+    <h3 id="htitle">최근 넣은 것</h3>
+    <div id="hist"></div>
+  </div>
 </div>
 
 <script>
@@ -110,69 +153,78 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard V
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxOot1SqCp3SwR2xy-0LgnHmrPzgZBv3xde33g-0NaL6I4TnEmrKQXzPpBtON5z1twUvA/exec';
 const ADD_KEY = 'jCxFkS3TlQxgYjjWXLvNmrvUh1dEuzx8';
 const UNDO_MS = 2500;
+const I = {
+  apply: '<path d="M4 12h10M10 6l6 6-6 6M20 5v14"/>',
+  make: '<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+  tool: '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16v4h4l5.5-5.5a4 4 0 0 0 5-5L16 12l-4-4z"/>',
+  look: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  keep: '<path d="M4 7h16v12H4zM3 4h18v3H3zM10 11h4"/>'
+};
 const CATS = [
-  { id: '적용', c: '#2f6fd6', sub: '우리 구조에' },
-  { id: '만들기', c: '#1f9d6b', sub: '영상·게임' },
-  { id: '도구 검토', c: '#8a5cd6', sub: '설치 후보' },
-  { id: '조사', c: '#e0782a', sub: '찾아봐' },
-  { id: '보관', c: '#8c8780', sub: '나중에' }
+  { id: '적용', ic: 'apply', sub: '우리 구조에 바로 써 보기' },
+  { id: '만들기', ic: 'make', sub: '영상·게임·작품 아이디어' },
+  { id: '도구 검토', ic: 'tool', sub: '설치해 볼 만한지 확인' },
+  { id: '조사', ic: 'look', sub: '더 깊이 찾아보기' },
+  { id: '보관', ic: 'keep', sub: '지금은 그냥 모아 두기' }
 ];
-const SOURCES = [
-  [/threads\.(com|net)/, '스레드'], [/(^|\.)x\.com|twitter\.com/, 'X'], [/instagram\.com/, '인스타그램', '#d6336c'],
-  [/youtu\.?be/, '유튜브', '#e03131'], [/tiktok\.com/, '틱톡', '#0ca678'], [/github\.com/, '깃허브', '#6e40c9'], [/reddit\.com/, '레딧', '#f76707']
-];
+const SOURCES = [[/threads\.(com|net)/, '스레드'], [/(^|\.)x\.com|twitter\.com/, 'X'], [/instagram\.com/, '인스타그램'], [/youtu\.?be/, '유튜브'], [/tiktok\.com/, '틱톡'], [/github\.com/, '깃허브'], [/reddit\.com/, '레딧']];
 const $ = (id) => document.getElementById(id);
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const catOf = (id) => CATS.find((c) => c.id === id) || { id: '분류 없음', c: '#8c8780' };
-const source = (u) => { try { const h = new URL(u).hostname; const m = SOURCES.find(([re]) => re.test(h)); return m ? { name: m[1], c: m[2] || 'var(--ink)' } : { name: h.replace(/^www\./, ''), c: 'var(--mut)' }; } catch { return null; } };
+const catOf = (id) => CATS.find((c) => c.id === id) || { id: '분류 없음', ic: 'keep' };
+const source = (u) => { try { const h = new URL(u).hostname; const m = SOURCES.find(([re]) => re.test(h)); return m ? m[1] : h.replace(/^www\./, ''); } catch { return ''; } };
+const okUrl = (u) => /^https?:\/\/\S+$/.test(u);
 
 const q = new URLSearchParams(location.search);
 const fromShare = q.has('url') || q.has('text') || q.has('title');
 const blob = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' ');
 let url = (blob.match(/https?:\/\/\S+/) || [''])[0];
 const title = (q.get('title') || q.get('text') || '').replace(url, '').trim();
-let star = false;
-let timer = null;
+let cat = '', star = false, timer = null;
 
 function showLink(u, t) {
-  const s = source(u);
-  $('srcname').textContent = s ? s.name : '링크 직접 넣기';
-  $('src').style.setProperty('--sc', s ? s.c : 'var(--mut)');
-  if (u) {
-    $('ttl').textContent = t || (s ? `${s.name}에서 가져온 링크` : '링크');
-    $('ttl').classList.remove('empty');
-    $('purl').textContent = u;
-  }
+  const s = u ? source(u) : '';
+  $('srcname').textContent = s || '링크 직접 넣기';
+  $('fav').textContent = s ? s.slice(0, 1).toUpperCase() : '↳';
+  $('ttl').hidden = !u; $('purl').hidden = !u;
+  $('ttl').textContent = t || (s ? `${s}에서 공유한 링크` : '');
+  $('purl').textContent = u || '';
 }
-if (url) { $('paste').hidden = true; showLink(url, title); } else { $('ttl').classList.add('empty'); }
-$('url').addEventListener('input', () => { const v = $('url').value.trim(); if (/^https?:\/\//.test(v)) showLink(v, ''); });
+function sync() {
+  const ready = cat && okUrl(url || $('url').value.trim());
+  $('send').disabled = !ready;
+  $('send').textContent = !cat ? '분류를 골라 주세요' : ready ? `${cat}에 넣기` : '링크를 붙여넣어 주세요';
+}
+if (url) { $('url').hidden = true; showLink(url, title); }
+$('url').addEventListener('input', () => { const v = $('url').value.trim(); showLink(okUrl(v) ? v : '', ''); sync(); });
 
-$('keys').innerHTML = CATS.map((c) => `<button class="key${c.id === '보관' ? ' wide' : ''}" data-cat="${esc(c.id)}" style="--kc:${c.c}"><i></i><small>${esc(c.sub)}</small><span>${esc(c.id)}</span></button>`).join('');
-
-$('star').addEventListener('click', () => { star = !star; $('star').setAttribute('aria-pressed', String(star)); });
+$('cats').innerHTML = CATS.map((c) => `<button class="opt" role="radio" aria-checked="false" data-cat="${esc(c.id)}"><span class="ic">${svg(c.ic)}</span><span class="tx"><b>${esc(c.id)}</b><small>${esc(c.sub)}</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('');
+$('cats').addEventListener('click', (e) => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  cat = b.dataset.cat;
+  for (const o of $('cats').children) o.setAttribute('aria-checked', String(o === b));
+  sync();
+});
+$('star').addEventListener('click', () => { star = !star; $('star').setAttribute('aria-checked', String(star)); });
 
 const note = $('note');
-note.addEventListener('input', () => { note.style.height = 'auto'; note.style.height = Math.min(note.scrollHeight, 140) + 'px'; });
+note.addEventListener('input', () => { note.style.height = 'auto'; note.style.height = Math.min(note.scrollHeight, 160) + 'px'; });
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null;
-let base = '';
+let rec = null, base = '';
 if (SR) {
   $('mic').hidden = false;
   $('mic').addEventListener('click', () => {
     if (rec) { rec.stop(); return; }
-    rec = new SR();
-    rec.lang = 'ko-KR';
-    rec.interimResults = true;
-    rec.continuous = true;
+    rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = true;
     base = note.value ? note.value.trim() + ' ' : '';
     rec.onresult = (e) => {
       let fin = '', mid = '';
       for (const r of e.results) (r.isFinal ? (fin += r[0].transcript) : (mid += r[0].transcript));
       note.value = base + fin;
-      $('live').textContent = mid ? `듣는 중: ${mid}` : '듣는 중';
+      $('live').textContent = mid ? `듣는 중 · ${mid}` : '듣는 중';
       note.dispatchEvent(new Event('input'));
     };
     rec.onerror = (e) => { $('live').textContent = e.error === 'not-allowed' ? '마이크 권한을 허용해 주세요' : '음성 인식이 끊겼어요. 다시 눌러 주세요'; };
@@ -184,44 +236,48 @@ if (SR) {
 async function post(item) {
   await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: ADD_KEY, url: item.url, text: item.text, cat: item.cat, note: item.note, star: item.star }) });
 }
-
 function saveHist(item) { const h = read('hist', []); h.unshift(item); write('hist', h.slice(0, 50)); }
 
 function renderHist() {
   const h = read('hist', []);
   const waiting = h.filter((x) => !x.sent).length;
-  $('pending').textContent = waiting ? `못 보낸 것 ${waiting}개` : '';
-  $('hcount').textContent = h.length ? `${h.length}개` : '';
+  $('pending').textContent = waiting ? `못 보낸 것 ${waiting}` : '';
   $('hist').innerHTML = h.length ? h.slice(0, 30).map((x, i) => {
-    const s = source(x.url), c = catOf(x.cat);
+    const c = catOf(x.cat);
     const when = new Date(x.ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    return `<div class="row" style="--kc:${c.c}"><i></i><div><b>${x.star ? '⭐ ' : ''}${esc(x.note || x.text || (s ? s.name : '링크'))}</b><small>${esc(c.id)} · ${esc(s ? s.name : '')} · ${esc(when)}</small>${x.sent ? '' : '<small class="wait"> · 아직 못 보냄</small>'}</div>${x.sent ? '' : `<button data-retry="${i}">다시</button>`}</div>`;
-  }).join('') : '<div class="row"><div><small>아직 없어요. 다른 앱에서 공유 → 링크함을 고르면 여기 쌓여요.</small></div></div>';
+    return `<div class="row"><span class="ic">${svg(c.ic)}</span><span class="tx"><b>${x.star ? '★ ' : ''}${esc(x.note || x.text || source(x.url) || '링크')}</b><small>${esc(c.id)} · ${esc(source(x.url))} · ${esc(when)}</small>${x.sent ? '' : '<small class="wait"> · 아직 못 보냄</small>'}</span>${x.sent ? '' : `<button data-retry="${i}">다시</button>`}</div>`;
+  }).join('') : '<div class="empty">아직 없어요. 다른 앱에서 공유 → 링크함을 고르면 여기 쌓여요.</div>';
 }
 $('hist').addEventListener('click', async (e) => {
-  const b = e.target.closest('button[data-retry]');
-  if (!b) return;
+  const b = e.target.closest('button[data-retry]'); if (!b) return;
   b.disabled = true;
-  const h = read('hist', []);
-  const x = h[Number(b.dataset.retry)];
+  const h = read('hist', []); const x = h[Number(b.dataset.retry)];
   try { await post(x); x.sent = true; write('hist', h); } catch {}
   renderHist();
 });
+const sheet = $('sheet');
+const openSheet = (on) => { sheet.classList.toggle('on', on); sheet.setAttribute('aria-hidden', String(!on)); };
+$('openhist').addEventListener('click', () => { renderHist(); openSheet(true); });
+sheet.addEventListener('click', (e) => { if (e.target === sheet) openSheet(false); });
 
-$('keys').addEventListener('click', (e) => {
-  const k = e.target.closest('.key');
-  if (!k) return;
+function reset() {
+  url = ''; $('url').value = ''; $('url').hidden = false; note.value = ''; note.style.height = '';
+  star = false; $('star').setAttribute('aria-checked', 'false');
+  cat = ''; for (const o of $('cats').children) o.setAttribute('aria-checked', 'false');
+  showLink('', ''); sync();
+}
+
+$('send').addEventListener('click', () => {
   if (!url) url = $('url').value.trim();
-  if (!/^https?:\/\/\S+$/.test(url)) { url = ''; $('live').textContent = '먼저 링크를 붙여넣어 주세요'; $('url').focus(); return; }
+  if (!cat || !okUrl(url)) { url = ''; sync(); return; }
   if (rec) rec.stop();
-  const c = catOf(k.dataset.cat);
-  const item = { url, text: title, cat: c.id, note: note.value.trim(), star, ts: new Date().toISOString(), sent: false };
-  $('done').style.setProperty('--kc', c.c);
-  $('dtitle').textContent = `${star ? '⭐ ' : ''}${c.id}(으)로 넣을게요`;
-  $('dsub').textContent = '2.5초 뒤에 보내요';
-  $('done').classList.add('on');
+  const item = { url, text: title, cat, note: note.value.trim(), star, ts: new Date().toISOString(), sent: false };
+  $('dtitle').textContent = `${cat}에\n넣을게요`;
+  $('dtitle').style.whiteSpace = 'pre-line';
+  $('dsub').textContent = star ? '먼저 볼 것으로 표시했어요' : '내일 아침에 정리해서 읽어 둘게요';
+  $('dmeta').textContent = item.note || source(url);
   $('undo').hidden = false;
-  $('undo').focus();
+  $('done').classList.add('on');
   timer = setTimeout(async () => {
     timer = null;
     $('undo').hidden = true;
@@ -229,33 +285,29 @@ $('keys').addEventListener('click', (e) => {
     try {
       await post(item);
       const h = read('hist', []); if (h[0]) { h[0].sent = true; write('hist', h); }
-      $('dsub').textContent = '넣었어요';
+      $('dtitle').textContent = `${cat}에\n넣었어요`;
     } catch {
       $('dsub').textContent = '연결이 안 돼서 폰에 저장했어요. 다음에 열면 보내요';
     }
     renderHist();
     setTimeout(() => {
-      if (fromShare) { window.close(); return; }
-      $('done').classList.remove('on');
-      url = ''; $('url').value = ''; note.value = ''; star = false; $('star').setAttribute('aria-pressed', 'false');
-      $('ttl').textContent = '공유 버튼으로 보내거나 아래에 붙여넣으세요'; $('ttl').classList.add('empty'); $('purl').textContent = ''; showLink('', '');
-    }, 900);
+      if (fromShare) { window.close(); }
+      $('done').classList.remove('on'); reset();
+    }, 1100);
   }, UNDO_MS);
 });
 
 function cancel() { if (timer) { clearTimeout(timer); timer = null; } $('done').classList.remove('on'); }
 $('undo').addEventListener('click', cancel);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && timer) cancel(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (timer) cancel(); else openSheet(false); });
 
 async function flush() {
-  const h = read('hist', []);
-  let changed = false;
+  const h = read('hist', []); let changed = false;
   for (const x of h) if (!x.sent) { try { await post(x); x.sent = true; changed = true; } catch {} }
   if (changed) write('hist', h);
   renderHist();
 }
-renderHist();
-flush();
+sync(); renderHist(); flush();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
