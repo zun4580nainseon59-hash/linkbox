@@ -256,9 +256,19 @@ $('hist').addEventListener('click', async (e) => {
   renderHist();
 });
 const sheet = $('sheet');
-const openSheet = (on) => { sheet.classList.toggle('on', on); sheet.setAttribute('aria-hidden', String(!on)); };
+const showSheet = (on) => { sheet.classList.toggle('on', on); sheet.setAttribute('aria-hidden', String(!on)); };
+const openSheet = (on) => {
+  if (on === sheet.classList.contains('on')) return;
+  if (on) { history.pushState({ sheet: 1 }, ''); showSheet(true); }
+  else if (history.state && history.state.sheet) history.back();
+  else showSheet(false);
+};
+window.addEventListener('popstate', () => showSheet(false));
 $('openhist').addEventListener('click', () => { renderHist(); openSheet(true); });
 sheet.addEventListener('click', (e) => { if (e.target === sheet) openSheet(false); });
+let sy = null;
+sheet.addEventListener('touchstart', (e) => { const pn = sheet.querySelector('.pn'); sy = pn.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+sheet.addEventListener('touchend', (e) => { if (sy !== null && e.changedTouches[0].clientY - sy > 80) openSheet(false); sy = null; }, { passive: true });
 
 function reset() {
   url = ''; $('url').value = ''; $('url').hidden = false; note.value = ''; note.style.height = '';
@@ -278,26 +288,39 @@ $('send').addEventListener('click', () => {
   $('dmeta').textContent = item.note || source(url);
   $('undo').hidden = false;
   $('done').classList.add('on');
-  timer = setTimeout(async () => {
-    timer = null;
-    $('undo').hidden = true;
-    saveHist(item);
-    try {
-      await post(item);
-      const h = read('hist', []); if (h[0]) { h[0].sent = true; write('hist', h); }
-      $('dtitle').textContent = `${cat}에\n넣었어요`;
-    } catch {
-      $('dsub').textContent = '연결이 안 돼서 폰에 저장했어요. 다음에 열면 보내요';
-    }
-    renderHist();
-    setTimeout(() => {
-      if (fromShare) { window.close(); }
-      $('done').classList.remove('on'); reset();
-    }, 1100);
-  }, UNDO_MS);
+  pending = item;
+  timer = setTimeout(() => commit(false), UNDO_MS);
 });
 
-function cancel() { if (timer) { clearTimeout(timer); timer = null; } $('done').classList.remove('on'); }
+let pending = null;
+function finish() {
+  $('done').classList.remove('on'); reset();
+  if (location.search) history.replaceState(history.state, '', location.pathname);
+}
+async function commit(quiet) {
+  const item = pending; if (!item) return;
+  pending = null; clearTimeout(timer); timer = null;
+  $('undo').hidden = true;
+  saveHist(item);
+  if (quiet) finish();
+  try {
+    await post(item);
+    const h = read('hist', []); const x = h.find((v) => v.ts === item.ts); if (x) { x.sent = true; write('hist', h); }
+    if (!quiet) $('dtitle').textContent = `${item.cat}에\n넣었어요`;
+  } catch {
+    if (!quiet) $('dsub').textContent = '연결이 안 돼서 폰에 저장했어요. 다음에 열면 보내요';
+  }
+  renderHist();
+  if (quiet) return;
+  setTimeout(() => { if (fromShare) window.close(); finish(); }, 1100);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') return;
+  if (pending) commit(true);
+  else if ($('done').classList.contains('on')) finish();
+});
+
+function cancel() { if (timer) { clearTimeout(timer); timer = null; } pending = null; $('done').classList.remove('on'); }
 $('undo').addEventListener('click', cancel);
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (timer) cancel(); else openSheet(false); });
 
